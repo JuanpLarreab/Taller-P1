@@ -1,17 +1,40 @@
-package org.example;
+package InformacionUsuario;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
+import java.util.Scanner; // Scanner para leer datos
+
+public class Mainestudiante {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        // Scanner parar
+        Scanner scanner = new Scanner(System.in);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        // Pedir nombre completo
+        System.out.print("Ingresa tu nombre completo: ");
+        String nombre = scanner.nextLine();
+
+        // Pedir edad
+        System.out.print("Ingresa tu edad: ");
+        int edad = scanner.nextInt();
+        scanner.nextLine(); // Limpiar el salto de línea pendiente
+
+        // Pedir ciudad de nacimiento
+        System.out.print("Ingresa tu ciudad de nacimiento: ");
+        String ciudad = scanner.nextLine();
+
+        // Pedir promedio académico
+        System.out.print("Ingresa tu promedio académico: ");
+        double promedio = scanner.nextDouble();
+
+        // Crea a un estudiante con esos datos
+        Estudiante estudiante = new Estudiante(nombre, edad, ciudad, promedio);
+
+        // muestra los datos del estudiante
+        System.out.println("\n Datos del Estudiante ");
+        System.out.println("Nombre completo: " + estudiante.getNombreCompleto());
+        System.out.println("Edad: " + estudiante.getEdad());
+        System.out.println("Ciudad de nacimiento: " + estudiante.getCiudadNacimiento());
+        System.out.printf("Promedio académico: %.2f%n", estudiante.getPromedio());
+
+
+        scanner.close();
     }
 }
